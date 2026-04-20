@@ -1,0 +1,109 @@
+:root {
+    --bg-color: #fbf9fa; /* Теплый, почти белый фон для мягкого контраста */
+    --text-color: #3b3034;
+    
+    /* Палитра розовой магнолии (от светлого к насыщенному) */
+    --color-light: #f5dce8; 
+    --color-mid: #e9b4cc;   
+    --color-dark: #d88ba8;  
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Comfortaa', cursive;
+    height: 100vh;
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    margin-top: 10vh;
+    text-align: center;
+    z-index: 10;
+}
+
+h1 {
+    font-weight: 300;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    color: var(--text-color);
+    letter-spacing: -0.03em;
+}
+
+.stage-container {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    /* Увеличили базовую высоту, чтобы теням было где разгуляться */
+    height: 70vh; 
+    display: flex;
+    justify-content: center;
+    /* УБРАЛИ overflow: hidden; — теперь макушка и свечение не будут срезаться */
+}
+
+.semicircle {
+    position: absolute;
+    bottom: 0;
+    border-radius: 50%; 
+    left: 50%;
+    /* Базовая позиция */
+    transform: translateX(-50%) translateY(83%) scale(1);
+    /* Замедленная, очень плавная кривая анимации а-ля iOS (CoreAnimation) */
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+                box-shadow 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    
+    /* Тонкий стеклянный край */
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Глубина резкости (Z-index + Тени).
+  Тень направлена вверх (отрицательный Y), чтобы падать на слой позади.
+*/
+.layer-light {
+    width: 140vw;
+    height: 140vw;
+    background-color: var(--color-light);
+    z-index: 1;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.layer-mid {
+    width: 130vw;
+    height: 130vw;
+    background-color: var(--color-mid);
+    z-index: 2;
+    /* Тень падает на layer-light */
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.05);
+}
+
+.layer-dark {
+    width: 120vw;
+    height: 120vw;
+    background-color: var(--color-dark);
+    z-index: 3;
+    cursor: pointer;
+    /* Тень падает на layer-mid, визуально отделяя самый верхний слой */
+    box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* Эффект кругов на воде.
+  При наведении круг немного всплывает (translateY) и расширяется (scale).
+  Добавляется мягкое свечение.
+*/
+.semicircle.active {
+    transform: translateX(-50%) translateY(82.5%) scale(1.015);
+    box-shadow: 
+        0 -15px 50px rgba(255, 255, 255, 0.8), /* Внешний белый ореол */
+        inset 0 10px 20px rgba(255, 255, 255, 0.5), /* Внутренний блик */
+        0 -10px 40px rgba(0, 0, 0, 0.1); /* Усиленная тень глубины при поднятии */
+    filter: brightness(1.03);
+    border-top: 2px solid rgba(255, 255, 255, 0.9);
+}
